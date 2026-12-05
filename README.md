@@ -62,3 +62,7 @@ The full walkthrough is in [HOW-TO.md](HOW-TO.md): installing on a new PC, writi
 - [python-docx](https://github.com/python-openxml/python-docx) writes the Word file.
 
 Transcripts belong to the video creators. This tool is meant for personal notes; check YouTube's terms and the creator's rights before republishing anything it fetches.
+
+## License
+
+[MIT](LICENSE)

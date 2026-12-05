@@ -1,0 +1,23 @@
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# fetched notes and transcripts: personal output, not source
+transcripts/
+
+# outputs from older versions of the script, which wrote next to it
+/*.md
+!/README.md
+!/HOW-TO.md
+/*.zip
+/*.docx
+/*/Transcript.md
+
+# editors and os
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

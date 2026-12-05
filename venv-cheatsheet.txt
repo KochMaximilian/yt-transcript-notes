@@ -1,0 +1,59 @@
+VENV CHEAT SHEET - yt-transcript-notes
+
+FIRST TIME ON A NEW PC (full steps in HOW-TO.md)
+
+    py --version                                        need 3.10+
+    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+    cd <your folder>
+    py -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+- never copy .venv between PCs, make a new one
+
+EVERY TERMINAL SESSION
+
+    cd <your folder>
+    .\.venv\Scripts\Activate.ps1
+    python .\get_transcript.py "<youtube url>"
+
+OUTPUT
+
+    transcripts\<today's date>\<Title>.md               the note
+    transcripts\<today's date>\<Title>\Transcript.md    the transcript
+    transcripts\<today's date>\<Title>.zip              both, for Trilium
+
+- same video twice on the same day overwrites the note
+
+OUTPUT FORMATS
+
+    python .\get_transcript.py "<url>"                 zip for Trilium (default)
+    python .\get_transcript.py "<url>" --format docx   Word document
+    python .\get_transcript.py "<url>" --format both
+    python .\get_transcript.py "<note>.md"             finished note to Word
+    python .\get_transcript.py "<note>.md" --format zip   rebuild zip with summary
+
+- prompt shows (.venv) when active
+- quote the URL, & breaks unquoted links in PowerShell
+- passing a .md never fetches anything
+
+STOP
+
+    deactivate
+
+- or just close the terminal, nothing to clean up
+
+FIX-ITS
+
+- activation blocked -> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+- ModuleNotFoundError -> venv not active, check prompt prefix
+- no .venv folder -> py -m venv .venv, activate, pip install -r requirements.txt
+- broke after working -> pip install -U -r requirements.txt
+
+WHAT A VENV IS
+
+- project-local Python: own python.exe + own packages inside the .venv folder
+- activate = this terminal uses that Python instead of the system one
+- keeps project packages off the system install; delete .venv folder = fully gone
+- per terminal, not per machine - new window means activate again
+- tied to the PC it was made on, so each PC gets its own
